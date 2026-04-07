@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Cài đặt – Cầu Lông Poll Bot</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap');
+  :root{--bg:#070d1a;--surface:#0d1629;--surface2:#121f38;--surface3:#172645;--border:#1c2d4d;--border2:#243455;--green:#22d3a0;--green-dim:rgba(34,211,160,.12);--green-border:rgba(34,211,160,.3);--yellow:#fbbf24;--red:#f87171;--blue:#60a5fa;--text:#e2e8f0;--text-muted:#4a5e80;--text-dim:#7a90b0;--radius:14px;--radius-sm:8px;--glow:0 0 20px rgba(34,211,160,.15);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro','Segoe UI',sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 20% 0%,rgba(34,211,160,.04),transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(96,165,250,.04),transparent 50%);}
+  .layout{max-width:860px;margin:0 auto;padding:32px 24px;}
+  .page-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+  .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#0f3460,#1a4a7a);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border2);box-shadow:var(--glow);}
+  .page-title{font-size:24px;font-weight:900;letter-spacing:-.5px;}
+  .page-subtitle{font-size:13px;color:var(--text-muted);margin-top:2px;}
+  .save-bar{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .grid-full{grid-column:1/-1;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  .card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--surface2);}
+  .card-icon{font-size:18px;}
+  .card-title{font-size:13px;font-weight:700;}
+  .card-desc{font-size:11px;color:var(--text-muted);margin-top:1px;}
+  .card-body{padding:16px 18px;}
+  .field{margin-bottom:14px;}
+  .field:last-child{margin-bottom:0;}
+  .field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-dim);margin-bottom:6px;}
+  .field-hint{font-size:10px;color:var(--text-muted);margin-top:4px;}
+  input[type=text],input[type=time],input[type=url],textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:var(--radius-sm);padding:9px 12px;font-family:inherit;font-size:13px;transition:border-color .2s,box-shadow .2s;outline:none;}
+  input[type=text]:focus,input[type=time]:focus,input[type=url]:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(34,211,160,.1);}
+  textarea{resize:vertical;min-height:90px;line-height:1.5;}
+  input[type=time]{width:120px;}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+  .toggle-row:last-child{border-bottom:none;}
+  .toggle-info{flex:1;}
+  .toggle-label{font-size:13px;font-weight:600;}
+  .toggle-sub{font-size:11px;color:var(--text-muted);margin-top:1px;}
+  .time-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .time-row:last-child{border-bottom:none;}
+  .time-emoji{font-size:20px;width:28px;text-align:center;}
+  .time-info{flex:1;}
+  .time-name{font-size:13px;font-weight:600;}
+  .time-desc{font-size:11px;color:var(--text-muted);}
+  .toggle{position:relative;width:40px;height:22px;flex-shrink:0;}
+  .toggle input{opacity:0;width:0;height:0;}
+  .toggle-slider{position:absolute;inset:0;background:var(--surface3);border:1px solid var(--border2);border-radius:11px;cursor:pointer;transition:.2s;}
+  .toggle-slider::before{content:'';position:absolute;width:16px;height:16px;bottom:2px;left:2px;background:var(--text-muted);border-radius:50%;transition:.2s;}
+  .toggle input:checked+.toggle-slider{background:var(--green-dim);border-color:var(--green-border);}
+  .toggle input:checked+.toggle-slider::before{transform:translateX(18px);background:var(--green);}
+  .options-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+  .option-item{display:flex;align-items:center;gap:8px;}
+  .option-item input{flex:1;}
+  .option-num{width:26px;height:26px;border-radius:8px;background:var(--surface3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-muted);flex-shrink:0;}
+  .btn-remove{width:28px;height:28px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);color:var(--red);border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;font-family:inherit;}
+  .btn-remove:hover{background:rgba(248,113,113,.2);}
+  .btn{padding:9px 20px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:all .15s;border:none;display:inline-flex;align-items:center;gap:6px;}
+  .btn-primary{background:var(--green);color:#000;}
+  .btn-primary:hover{background:#1db88a;transform:translateY(-1px);}
+  .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2);}
+  .btn-secondary:hover{border-color:var(--green);color:var(--green);}
+  .btn-small{padding:6px 14px;font-size:12px;border-radius:8px;background:var(--surface3);color:var(--text);border:1px solid var(--border2);cursor:pointer;font-family:inherit;font-weight:600;transition:all .15s;}
+  .btn-small:hover{border-color:var(--green);color:var(--green);}
+  .btn-danger{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);padding:8px 16px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;transition:all .15s;}
+  .btn-danger:hover{background:rgba(248,113,113,.2);}
+  .vars-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .var-tag{background:var(--surface3);border:1px solid var(--border2);color:var(--blue);font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;cursor:pointer;font-family:'Courier New',monospace;transition:all .15s;}
+  .var-tag:hover{border-color:var(--blue);background:rgba(96,165,250,.1);}
+  .preview-box{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--text);font-family:'Courier New',monospace;max-height:200px;overflow-y:auto;}
+  #saveStatus{font-size:12px;padding:6px 14px;border-radius:8px;font-weight:600;transition:all .3s;opacity:0;}
+  #saveStatus.show{opacity:1;}
+  #saveStatus.success{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
+  #saveStatus.error{background:rgba(248,113,113,.1);color:var(--red);}
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="page-header">
+    <div class="logo">🏸</div>
+    <div>
+      <div class="page-title">Cài đặt Poll Bot</div>
+      <div class="page-subtitle">Cầu Lông Poll Bot – Zalo Group Automation</div>
+    </div>
+    <div class="save-bar">
+      <span id="saveStatus"></span>
+      <button class="btn btn-secondary" id="btnReset">↺ Mặc định</button>
+      <button class="btn btn-primary" id="btnSave">💾 Lưu cài đặt</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- General -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">⚙️</span><div><div class="card-title">Cài đặt chung</div><div class="card-desc">Nhóm Zalo & URL</div></div></div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">📌 Tên nhóm Zalo</div><input type="text" id="groupName" placeholder="<nhập tên group của bạn>"><div class="field-hint">Phải trùng chính xác tên nhóm trên Zalo</div></div>
+        <div class="field"><div class="field-label">🔗 Zalo Web URL</div><input type="url" id="zaloUrl" placeholder="https://chat.zalo.me"></div>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">⏰</span><div><div class="card-title">Lịch gửi tin nhắn</div><div class="card-desc">Thời gian tự động hằng ngày</div></div></div>
+      <div class="card-body">
+        <div class="time-row"><div class="time-emoji">📊</div><div class="time-info"><div class="time-name">Tạo Vote Poll</div><div class="time-desc">Gửi vote hằng ngày</div></div><div style="display:flex;align-items:center;gap:8px;"><input type="time" id="pollTime" value="12:00"><label class="toggle"><input type="checkbox" id="pollEnabled" checked><span class="toggle-slider"></span></label></div></div>
+        <div class="time-row"><div class="time-emoji">⏰</div><div class="time-info"><div class="time-name">Nhắc nhở Vote</div><div class="time-desc">Nhắc mọi người chưa vote</div></div><div style="display:flex;align-items:center;gap:8px;"><input type="time" id="reminderTime" value="17:10"><label class="toggle"><input type="checkbox" id="reminderEnabled" checked><span class="toggle-slider"></span></label></div></div>
+        <div class="time-row"><div class="time-emoji">🔔</div><div class="time-info"><div class="time-name">Đóng Vote & Tổng kết</div><div class="time-desc">Gửi kết quả & đóng poll</div></div><div style="display:flex;align-items:center;gap:8px;"><input type="time" id="closeTime" value="16:44"><label class="toggle"><input type="checkbox" id="closeEnabled" checked><span class="toggle-slider"></span></label></div></div>
+      </div>
+    </div>
+
+    <!-- Poll Options -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">🗳️</span><div><div class="card-title">Tùy chọn Vote</div><div class="card-desc">Các lựa chọn trong poll</div></div></div>
+      <div class="card-body">
+        <div class="options-list" id="optionsList"></div>
+        <button class="btn-small" id="btnAddOption">+ Thêm tùy chọn</button>
+        <div class="field-hint" style="margin-top:8px;">3 tùy chọn mặc định, tối đa 6</div>
+      </div>
+    </div>
+
+    <!-- Poll Message -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">📝</span><div><div class="card-title">Tin nhắn tạo Vote</div><div class="card-desc">Nội dung gửi lúc mở vote</div></div></div>
+      <div class="card-body">
+        <div class="field">
+          <textarea id="pollMessage" rows="7"></textarea>
+          <div class="vars-list"><span class="var-tag" data-target="pollMessage" data-var="{date}">{date}</span></div>
+          <div class="field-hint">{date} = ngày hiện tại</div>
+        </div>
+        <button class="btn-small preview-btn" data-src="pollMessage" data-preview="pollPreview">👁 Xem trước</button>
+        <div id="pollPreview" style="display:none;margin-top:10px;"><div class="preview-box" id="pollPreviewContent"></div></div>
+      </div>
+    </div>
+
+    <!-- Reminder -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">⚠️</span><div><div class="card-title">Tin nhắn nhắc nhở</div></div></div>
+      <div class="card-body">
+        <textarea id="reminderMessage" rows="5"></textarea>
+        <button class="btn-small preview-btn" data-src="reminderMessage" data-preview="reminderPreview" style="margin-top:8px;">👁 Xem trước</button>
+        <div id="reminderPreview" style="display:none;margin-top:10px;"><div class="preview-box" id="reminderPreviewContent"></div></div>
+      </div>
+    </div>
+
+    <!-- Close Message -->
+    <div class="card">
+      <div class="card-header"><span class="card-icon">📊</span><div><div class="card-title">Tin nhắn đóng Vote</div><div class="card-desc">Tổng kết & kết quả</div></div></div>
+      <div class="card-body">
+        <textarea id="closedMessage" rows="8"></textarea>
+        <div class="vars-list">
+          <span class="var-tag" data-target="closedMessage" data-var="{date}">{date}</span>
+          <span class="var-tag" data-target="closedMessage" data-var="{yes}">{yes}</span>
+          <span class="var-tag" data-target="closedMessage" data-var="{no}">{no}</span>
+          <span class="var-tag" data-target="closedMessage" data-var="{maybe}">{maybe}</span>
+          <span class="var-tag" data-target="closedMessage" data-var="{other}">{other}</span>
+          <span class="var-tag" data-target="closedMessage" data-var="{summary}">{summary}</span>
+        </div>
+        <button class="btn-small preview-btn" data-src="closedMessage" data-preview="closePreview" style="margin-top:8px;">👁 Xem trước</button>
+        <div id="closePreview" style="display:none;margin-top:10px;"><div class="preview-box" id="closePreviewContent"></div></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="card grid-full">
+      <div class="card-header"><span class="card-icon">💬</span><div><div class="card-title">Câu kết trong tổng kết</div><div class="card-desc">Biến {summary} trong tin đóng vote</div></div></div>
+      <div class="card-body"><input type="text" id="summaryMessage" placeholder="Hẹn gặp mọi người trên sân! 🏸"></div>
+    </div>
+
+    <!-- Danger -->
+    <div class="card grid-full" style="border-color:rgba(248,113,113,.2);">
+      <div class="card-header" style="background:rgba(248,113,113,.05);"><span class="card-icon">⚠️</span><div><div class="card-title" style="color:var(--red);">Vùng nguy hiểm</div></div></div>
+      <div class="card-body" style="display:flex;gap:12px;align-items:center;">
+        <button class="btn-danger" id="btnClearLog">🗑️ Xóa lịch sử hoạt động</button>
+        <button class="btn-danger" id="btnResetVotes">🔄 Reset vote hôm nay</button>
+        <span style="font-size:11px;color:var(--text-muted);margin-left:auto;">Cài đặt lưu trên cloud Chrome</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>
